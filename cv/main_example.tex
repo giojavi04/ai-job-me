@@ -53,7 +53,9 @@
 \address{Quito, Ecuador}{}{}
 \phone[mobile]{+593 98 730 8851}
 \email{giojavi04@gmail.com}
-\extrainfo{\href{https://www.linkedin.com/in/giojavi04}{LinkedIn}, \href{https://github.com/giojavi04}{GitHub}, \href{https://javiermontalvo.me}{javiermontalvo.me}}
+% Print the URLs as visible text: a hyperlink's target URL is not in the PDF text layer, so an ATS sees only the link text.
+% One URL per row: moderncv cannot wrap inside an \extrainfo item, so two real-length URLs on one line overflow the page.
+\extrainfo{\urlstyle{same}\begin{tabular}[t]{@{}c@{}}\href{https://www.linkedin.com/in/giojavi04}{\nolinkurl{https://www.linkedin.com/in/giojavi04}}\\\href{https://github.com/giojavi04}{\nolinkurl{https://github.com/giojavi04}}\\\href{https://javiermontalvo.me}{\nolinkurl{https://javiermontalvo.me}}\end{tabular}}
 
 \begin{document}
 

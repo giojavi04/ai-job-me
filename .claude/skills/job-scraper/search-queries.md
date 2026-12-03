@@ -4,7 +4,7 @@
 
 ## Installed portal CLIs (primary for `/scrape`)
 
-`/scrape` discovers every portal skill under `.agents/skills/*/SKILL.md` and runs its CLI first. Shipped country-agnostic CLIs include `linkedin-search` and `freehire-search`; Danish demos and any skill you add with `/add-portal` are included the same way. You do **not** need a matching `site:` line below for those CLIs to run.
+`/scrape` discovers every portal skill under `.agents/skills/*/SKILL.md` and runs its CLI first. None ship with AI Job Search: copy the ones for your market from [community-portals](https://github.com/ai-job-search-dev/community-portals) (e.g. `linkedin-search`, `freehire-search` under `portals/global/`), or build one with `/add-portal`. You do **not** need a matching `site:` line below for those CLIs to run.
 
 The `site:` query templates in this file are the **WebSearch fallback** — for portals without a CLI, company career pages, or when a CLI fails.
 
@@ -12,7 +12,7 @@ The `site:` query templates in this file are the **WebSearch fallback** — for 
 
 ## Search Sites
 
-The built-in portal CLIs are Denmark-specific and are NOT used. Javier targets fully-remote
+No Denmark-specific portal CLIs are used; install community `linkedin-search` if desired. Javier targets fully-remote
 international roles, so search LinkedIn plus global remote job boards and company career pages.
 
 Primary:
@@ -30,11 +30,23 @@ Secondary (company career pages via Google):
 Queries are grouped by priority. All roles are fully remote, so combine each query with
 `remote` (and optionally `LatAm` or `Americas timezone`) rather than a city.
 
+Each priority has two kinds of block. **Plain terms** blocks are what the portal CLIs consume: one term per line, one CLI call per term, no `OR`, no `site:` prefix, and no location (the CLI's location flag, or the city in `--query` where that portal's SKILL.md says so, carries it). Quote a multi-word phrase only if the portal's `Query syntax:` line says quoting is honoured. **WebSearch-only** blocks are Google syntax (`site:`, quotes, `OR`) for the fallback path and are never passed to a CLI.
+
 **Organize by function, not job title.** The same underlying work carries different titles across companies and markets (a "Data Scientist" role at one employer may be posted as "Insights Analyst" or "Data Consultant" at another). Name each priority category after the function it covers, and list several plausible job titles as query variants within that category rather than betting an entire priority tier on one exact title string.
 
 ### Priority 1: Senior Full Stack Developer
 
 Strongest and most desired direction.
+
+#### Plain terms (portal CLIs)
+
+```
+Senior Full Stack Developer
+Full Stack Engineer
+React Node
+```
+
+#### WebSearch-only (`site:` fallback)
 
 ```
 site:linkedin.com/jobs "Senior Full Stack Developer" remote
@@ -47,6 +59,15 @@ site:remoteok.com "full stack" react node
 
 Hands-on technical leadership without leaving the code.
 
+#### Plain terms (portal CLIs)
+
+```
+Tech Lead
+Engineering Lead
+```
+
+#### WebSearch-only (`site:` fallback)
+
 ```
 site:linkedin.com/jobs "Tech Lead" React remote
 site:linkedin.com/jobs "Engineering Lead" (hands-on OR "player coach") remote
@@ -54,6 +75,15 @@ site:linkedin.com/jobs "Engineering Lead" (hands-on OR "player coach") remote
 ```
 
 ### Priority 3: Frontend Engineer (React / Vue / Next.js)
+
+#### Plain terms (portal CLIs)
+
+```
+Senior Frontend Engineer
+React Developer
+```
+
+#### WebSearch-only (`site:` fallback)
 
 ```
 site:linkedin.com/jobs "Senior Frontend Engineer" (React OR Vue OR Next.js) remote
@@ -64,6 +94,15 @@ site:weworkremotely.com "front end" (react OR vue) remote
 ### Priority 4: AI Automation / AI Engineer
 
 Adjacent direction leveraging OpenAI/LLM and n8n experience.
+
+#### Plain terms (portal CLIs)
+
+```
+AI Engineer
+AI Automation
+```
+
+#### WebSearch-only (`site:` fallback)
 
 ```
 site:linkedin.com/jobs "AI Engineer" (OpenAI OR LLM) remote
@@ -87,8 +126,7 @@ Your working languages and levels are in CLAUDE.md's Languages table. When filte
 
 ## Date Filter
 
-Only include jobs posted within the last 14 days, or with an application deadline that has not
-yet passed. If a posting date cannot be determined, include it but flag as "date unknown".
+Only include jobs posted within the last 14 days, matching `/scrape` Step 1b.3: use a supported recency filter or filter the returned publication dates client-side. A future application deadline does not bypass this discovery window; `/rank` handles deadline expiry and urgency separately after discovery. If a posting date cannot be determined, include it but flag as "date unknown".
 
 ## Adapting Queries
 
